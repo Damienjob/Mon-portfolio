@@ -4,6 +4,7 @@ import { Check, Download, Mail, Menu, X } from "lucide-react";
 import { GithubIcon } from "./icons";
 import { NAV_LINKS } from "../data/site";
 import Magnetic from "./ui/Magnetic";
+import { assetUrl } from "../utils/assetUrl";
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -107,7 +108,7 @@ export default function Navbar() {
           <div className="flex items-center gap-3">
             <Magnetic className="hidden md:block">
               <a
-                href="/CV_Damien%20Babatounde%CC%81_JOB.pdf"
+                href={assetUrl("/CV_Damien%20Babatounde%CC%81_JOB.pdf")}
                 download="CV_Damien Babatoundé_JOB.pdf"
                 onClick={showDownloadFeedback}
                 className="group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-gradient-to-r from-electric to-cyan-glow px-5 py-2.5 text-[13.5px] font-semibold text-white shadow-[0_8px_30px_rgba(249,115,22,0.4)] transition-shadow hover:shadow-[0_8px_36px_rgba(251,191,36,0.55)]"
@@ -173,7 +174,7 @@ export default function Navbar() {
                 className="mt-12 flex flex-col gap-4 border-t border-white/10 pt-8"
               >
                 <a
-                  href="/CV_Damien%20Babatounde%CC%81_JOB.pdf"
+                  href={assetUrl("/CV_Damien%20Babatounde%CC%81_JOB.pdf")}
                   download="CV_Damien Babatoundé_JOB.pdf"
                   onClick={() => {
                     showDownloadFeedback();

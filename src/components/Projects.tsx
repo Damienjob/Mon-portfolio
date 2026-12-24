@@ -5,6 +5,7 @@ import SectionHeading from "./ui/SectionHeading";
 import Reveal from "./ui/Reveal";
 import { PlayStoreIcon } from "./icons";
 import { PROJECTS, PROJECT_FILTERS, type Project } from "../data/site";
+import { assetUrl } from "../utils/assetUrl";
 
 /* ---------------- Cadres d'appareils ---------------- */
 
@@ -20,7 +21,7 @@ export function BrowserFrame({ project, className = "" }: { project: Project; cl
         <span className="w-10" aria-hidden="true" />
       </div>
       {project.image ? (
-        <img src={project.image} alt={`${project.title} — aperçu de l'interface`} className="aspect-[16/10] w-full object-cover" loading="eager" decoding="async" width={960} height={600} />
+        <img src={assetUrl(project.image)} alt={`${project.title} — aperçu de l'interface`} className="aspect-[16/10] w-full object-cover" loading="eager" decoding="async" width={960} height={600} />
       ) : (
         <div className="aspect-[16/10]">{project.mockKind === "video" ? <VideoMock /> : <WebsiteMock />}</div>
       )}
@@ -34,7 +35,7 @@ export function PhoneFrame({ project, className = "" }: { project: Project; clas
       <div className="relative">
         <span className="absolute left-1/2 top-1.5 z-10 h-[18px] w-[72px] -translate-x-1/2 rounded-full bg-[#0a0f18]" aria-hidden="true" />
         {project.image ? (
-          <img src={project.image} alt={`${project.title} — aperçu de l'application mobile`} className="aspect-[9/16] w-full object-cover" loading="eager" decoding="async" width={460} height={816} />
+          <img src={assetUrl(project.image)} alt={`${project.title} — aperçu de l'application mobile`} className="aspect-[9/16] w-full object-cover" loading="eager" decoding="async" width={460} height={816} />
         ) : (
           <div className="aspect-[9/16] bg-navy" />
         )}

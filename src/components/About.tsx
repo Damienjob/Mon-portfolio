@@ -3,6 +3,7 @@ import { animate, useInView, useReducedMotion } from "framer-motion";
 import { Award, Code2, Smartphone, Server, Wrench, Palette, Image } from "lucide-react";
 import Reveal from "./ui/Reveal";
 import SectionHeading from "./ui/SectionHeading";
+import { assetUrl } from "../utils/assetUrl";
 
 function AnimatedNumber({ value, suffix = "" }: { value: number; suffix?: string }) {
   const ref = useRef<HTMLSpanElement>(null);
@@ -78,7 +79,7 @@ export default function About() {
             <div className="ring-conic rounded-[2rem] p-[1.5px]">
               <div className="relative overflow-hidden rounded-[1.9rem] bg-navy">
                 <img
-                  src="/images/portrait-about.jpg"
+                  src={assetUrl("/images/portrait-about.jpg")}
                   alt="Damien Babatoundé JOB en train de développer sur son poste de travail"
                   className="aspect-[4/5] w-full object-cover"
                   loading="lazy"
