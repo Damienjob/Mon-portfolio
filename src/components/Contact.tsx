@@ -71,21 +71,25 @@ export default function Contact() {
     e.preventDefault();
     if (!validate()) return;
     setStatus("sending");
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 10_000);
     try {
+      const payload = new URLSearchParams({
+        name: form.name.trim(),
+        email: form.email.trim(),
+        subject: form.subject,
+        message: form.message.trim(),
+        _subject: `Portfolio — ${form.subject}`,
+        _template: "table",
+        _url: window.location.href,
+      });
       const response = await fetch(`https://formsubmit.co/ajax/${CONTACT_INFO.email}`, {
         method: "POST",
         headers: {
-          "Content-Type": "application/json",
           Accept: "application/json",
         },
-        body: JSON.stringify({
-          name: form.name.trim(),
-          email: form.email.trim(),
-          subject: form.subject,
-          message: form.message.trim(),
-          _subject: `Portfolio — ${form.subject}`,
-          _template: "table",
-        }),
+        body: payload,
+        signal: controller.signal,
       });
 
       const result = await response.json().catch(() => null) as { success?: boolean | string } | null;
@@ -95,6 +99,8 @@ export default function Contact() {
       setStatus("sent");
     } catch {
       setStatus("error");
+    } finally {
+      window.clearTimeout(timeout);
     }
   };
 
@@ -292,7 +298,8 @@ export default function Contact() {
                     </button>
                     {status === "error" && (
                       <p className="text-center text-sm text-red-300" role="alert">
-                        Le message n’a pas pu être envoyé. Réessayez ou écrivez directement à {CONTACT_INFO.email}.
+                        L’envoi n’a pas abouti après 10 secondes. Réessayez ou écrivez directement à{" "}
+                        <a className="underline underline-offset-2" href={`mailto:${CONTACT_INFO.email}`}>{CONTACT_INFO.email}</a>.
                       </p>
                     )}
                     <p className="text-center text-xs text-muted-2">
