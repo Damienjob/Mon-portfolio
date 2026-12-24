@@ -51,7 +51,7 @@ const SUBJECTS = ["Projet web", "Application mobile", "Plateforme sur mesure", "
 export default function Contact() {
   const [form, setForm] = useState<FormState>(INITIAL_FORM);
   const [errors, setErrors] = useState<Partial<Record<keyof FormState, string>>>({});
-  const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle");
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
 
   const setField = (key: keyof FormState, value: string) => {
     setForm((f) => ({ ...f, [key]: value }));
@@ -67,12 +67,35 @@ export default function Contact() {
     return Object.keys(next).length === 0;
   };
 
-  const onSubmit = (e: FormEvent) => {
+  const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!validate()) return;
     setStatus("sending");
-    // Envoi simulé (aucun backend) — confirmation visuelle immédiate.
-    window.setTimeout(() => setStatus("sent"), 1400);
+    try {
+      const response = await fetch(`https://formsubmit.co/ajax/${CONTACT_INFO.email}`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          name: form.name.trim(),
+          email: form.email.trim(),
+          subject: form.subject,
+          message: form.message.trim(),
+          _subject: `Portfolio — ${form.subject}`,
+          _template: "table",
+        }),
+      });
+
+      const result = await response.json().catch(() => null) as { success?: boolean | string } | null;
+      if (!response.ok || result?.success === false || result?.success === "false") {
+        throw new Error("L'envoi a échoué.");
+      }
+      setStatus("sent");
+    } catch {
+      setStatus("error");
+    }
   };
 
   const reset = () => {
@@ -267,6 +290,11 @@ export default function Contact() {
                         </>
                       )}
                     </button>
+                    {status === "error" && (
+                      <p className="text-center text-sm text-red-300" role="alert">
+                        Le message n’a pas pu être envoyé. Réessayez ou écrivez directement à {CONTACT_INFO.email}.
+                      </p>
+                    )}
                     <p className="text-center text-xs text-muted-2">
                       Vos informations restent confidentielles et ne sont utilisées que pour vous répondre.
                     </p>
