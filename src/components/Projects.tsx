@@ -304,7 +304,7 @@ export default function Projects() {
               Des projets <span className="text-gradient">concrets</span>, conçus pour répondre à des besoins réels.
             </>
           }
-          description="Applications mobiles, plateformes web et sites institutionnels livrés pour des clients et organisations au Bénin. Chaque projet ouvre une fenêtre de présentation détaillée."
+          description="Découvrez une sélection de sites et d’applications réalisés pour des entreprises et des organisations."
           align="center"
         />
 

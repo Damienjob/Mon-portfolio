@@ -97,7 +97,6 @@ export default function About() {
               </span>
               <span>
                 <span className="block font-display text-sm font-semibold text-bone">Développeur passionné</span>
-                <span className="block text-xs text-muted">Cotonou, Bénin</span>
               </span>
             </div>
             <div className="animate-float absolute -left-3 top-8 hidden rounded-full border border-white/10 bg-navy/80 px-4 py-2 font-display text-xs font-semibold text-bone backdrop-blur-xl sm:block">
@@ -113,13 +112,13 @@ export default function About() {
               headingId="about-title"
               title={
                 <>
-                  Ce que je peux <span className="text-gradient">réaliser.</span>
+                  Mon expertise, <span className="text-gradient">vos solutions.</span>
                 </>
               }
             />
             <Reveal delay={0.2}>
               <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
-                Développeur web et mobile à Cotonou, je conçois des outils numériques adaptés à votre activité, de l’interface à la mise en production.
+                Développeur web et mobile, je crée des sites et applications adaptés à vos besoins, où que vous soyez.
               </p>
             </Reveal>
 

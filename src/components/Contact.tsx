@@ -32,10 +32,10 @@ const INFO_CARDS = [
   },
   {
     icon: MapPin,
-    label: "Localisation",
-    value: CONTACT_INFO.location,
-    href: "https://maps.google.com/?q=Cotonou,+Bénin",
-    hint: "Télétravail & déplacements",
+    label: "Zone d’intervention",
+    value: "Projets locaux et à l’international",
+    href: `mailto:${CONTACT_INFO.email}`,
+    hint: "Missions à distance",
   },
   {
     icon: GithubIcon,
@@ -125,11 +125,10 @@ export default function Contact() {
           headingId="contact-title"
           title={
             <>
-              Une idée, un projet ou une ambition numérique ?{" "}
-              <span className="text-gradient">Donnons-lui vie ensemble.</span>
+              Un projet en tête ? <span className="text-gradient">Passons à l’action.</span>
             </>
           }
-          description="Parlons de votre projet : application mobile, plateforme web, refonte ou collaboration. Je réponds personnellement à chaque message."
+          description="Site web, application mobile ou identité visuelle : décrivez votre besoin et construisons une solution qui vous ressemble."
           align="center"
         />
 
@@ -149,7 +148,7 @@ export default function Contact() {
                       <card.icon className="h-5 w-5" />
                     </span>
                     <span className="relative z-10 mt-4 block text-xs font-semibold uppercase tracking-widest text-muted">{card.label}</span>
-                    <span className="relative z-10 mt-1 block break-all font-display text-[15px] font-semibold text-bone">{card.value}</span>
+                    <span className="relative z-10 mt-1 block break-words font-display text-[15px] font-semibold text-bone">{card.value}</span>
                     <span className="relative z-10 mt-1 block text-xs text-muted">{card.hint}</span>
                   </a>
                 </Reveal>
@@ -161,7 +160,7 @@ export default function Contact() {
             <Reveal delay={0.25}>
               <p className="mt-6 flex items-center gap-2 text-sm text-muted">
                 <Clock3 className="h-4 w-4 text-cyan-glow" />
-                Disponible pour missions freelance et opportunités en entreprise.
+                Disponible pour des missions freelance et des opportunités en entreprise, partout dans le monde.
               </p>
             </Reveal>
           </div>

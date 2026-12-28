@@ -60,10 +60,10 @@ export default function Skills() {
           headingId="skills-title"
           title={
             <>
-              Un arsenal <span className="text-gradient">technique</span> <br className="hidden sm:block" /> au service du produit.
+              Un arsenal <span className="text-gradient">technique</span> au service de vos <span className="text-gradient">applications web</span> et <span className="text-gradient">mobiles.</span>
             </>
           }
-          description="Aucun pourcentage artificiel : voici les technologies que j'utilise réellement, jour après jour, pour concevoir des applications web, mobiles et des plateformes sur mesure."
+          description="Voici les outils que j’utilise au quotidien pour créer vos projets web et mobiles."
           align="center"
         />
 

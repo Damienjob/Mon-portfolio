@@ -23,10 +23,10 @@ export default function Experience() {
           headingId="experience-title"
           title={
             <>
-              Un parcours, <span className="text-gradient">des preuves.</span>
+              Un parcours riche <span className="text-gradient">en expériences.</span>
             </>
           }
-          description="De Porto-Novo à Cotonou, huit expériences qui ont construit une expertise complète : du stage bénévole aux missions en entreprise et au freelance."
+          description="En entreprise comme en freelance, j’ai accompagné des clients locaux et internationaux dans la réalisation de leurs projets web et mobiles."
           align="center"
         />
 
