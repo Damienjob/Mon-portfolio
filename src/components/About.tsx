@@ -118,7 +118,7 @@ export default function About() {
             />
             <Reveal delay={0.2}>
               <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
-                Développeur web et mobile, je crée des sites et applications adaptés à vos besoins, où que vous soyez.
+                Fort de plusieurs années d’expérience, je conçois des sites web et des applications mobiles fiables, adaptés aux besoins de chaque client.
               </p>
             </Reveal>
 
